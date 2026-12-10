@@ -651,7 +651,7 @@
           <div class="wow" id="pgWow" style="font-size:18px;margin:6px 0 10px"></div>
           <p class="story" id="pgStory"></p>
           <div class="check" id="pgCheck"></div>
-          <div class="cbtns" style="margin-top:12px"><button class="listen" id="pgListen">🔊 Listen</button><button class="share" id="pgShare">📤 Share</button></div>
+          <div class="cbtns" style="margin-top:12px"><button class="listen" id="pgListen">🔊 Listen</button><button class="share" id="pgShare">📤 Share</button><button class="share" id="pgMorePhotos" type="button">📷 More photos below</button></div>
           <a class="photocredit" id="pgCredit" target="_blank" rel="noopener" style="display:none;margin-top:8px"></a>
         </div>
         <div class="side">
@@ -661,7 +661,7 @@
           <div class="box paul"><h5>Mr. Paul's Take</h5><p id="pgPaul"></p></div>
           <div class="box ai">
             <h5>Learn More with AI</h5>
-            <p class="aihint">Want more photos and details? Copy this and paste it into your favorite AI assistant.</p>
+            <p class="aihint">Want more details? Copy this and paste it into your favorite AI assistant.</p>
             <textarea id="pgAI" readonly></textarea>
             <button class="btn btn-gold" id="pgAICopy">Copy</button>
           </div>
@@ -957,10 +957,11 @@ function openPage(p, card){
   $('pgAI').value =
 `Tell me more about ${p.name} in ${p.area?p.area+', ':''}${state.place}.
 Share its history, what makes it special, surprising facts, and what visitors see there.
-Include links to real photos of it, and its official website if it has one.
+Include its official website if it has one.
 Please double-check facts and note anything that may have changed recently.`;
   $('pgAICopy').textContent='Copy';
   $('pgShare').onclick=()=>sharePick(p);
+  $('pgMorePhotos').onclick=lwMorePhotos; // jumps to the See the Real Thing photo section below the tool
   if(p._img&&p._img.page){ $('pgCredit').href=p._img.page; $('pgCredit').textContent='Photo credit: '+(p._img.credit||'source'); $('pgCredit').style.display='block'; } else $('pgCredit').style.display='none';
   // Show the page in place of the picks (works inside an embedded frame - no pop-up)
   $('picks').style.display='none'; $('more').style.display='none';
@@ -1230,6 +1231,9 @@ async function shareToApp(key, msg, btn, note){
   note.textContent = APP_NEXT[key][1];
   btn.textContent = '✓ ' + btn.dataset.label.replace(/^📤 /,'');
 }
+
+// "More photos below": asks the website page to scroll down to the See the Real Thing section (CSS ID "photos")
+function lwMorePhotos(){ try { parent.postMessage({ lwScrollPhotos: true }, "*"); } catch (e) {} }
 </script>
 </body>
 </html>
